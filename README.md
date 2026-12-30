@@ -29,3 +29,9 @@ If MongoDB Atlas rejects the connection, add the development machine or deployme
 npm run build
 npm test --prefix server
 ```
+
+## Deploy the frontend to Vercel and API to Render
+
+For Vercel, set the project **Root Directory** to `client`, use the Vite framework preset, build command `npm run build`, and output directory `dist`. Set `VITE_API_BASE_URL` to the Render API origin (for example, `https://your-api.onrender.com`, without a trailing slash). This value is public in the built frontend and must not contain credentials.
+
+In Render, set `CLIENT_ORIGIN` to the exact Vercel site origin (for example, `https://your-site.vercel.app`, without a trailing slash). Keep `MONGODB_URI` and `ENCRYPTION_KEY` only in the Render backend's environment variables.

@@ -3,6 +3,7 @@ import { useState } from 'react';
 const plans = ['01', '02', '03', '04', '05', '06', '07', '08'];
 const blockCapitalEmployeeFields = new Set(['employeeFullName', 'employeeInitialsName']);
 const blockCapitalDependantFields = new Set(['fullName', 'initialsName']);
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
 
 const blankApplication = () => ({
   personalFileNumber: '',
@@ -94,7 +95,7 @@ function App() {
     };
 
     try {
-      const response = await fetch('/api/submissions', {
+      const response = await fetch(`${apiBaseUrl}/api/submissions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
